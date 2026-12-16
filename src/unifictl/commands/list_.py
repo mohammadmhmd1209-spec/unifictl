@@ -8,6 +8,7 @@ from typing import Annotated
 from cyclopts import App, Parameter
 from rich.console import Console
 from rich.table import Table
+from rich.text import Text
 
 from unifictl.application.device_service import list_devices
 from unifictl.domain.models import DeviceSummary
@@ -53,5 +54,5 @@ def _render_devices(summaries: list[DeviceSummary], *, wan: bool) -> None:
         row = [summary.name, summary.model, summary.type, summary.mac, summary.ip]
         if wan:
             row.append(summary.wan_ip or _NO_WAN_ADDRESS)
-        table.add_row(*row)
+        table.add_row(*(Text(value) for value in row))
     _console.print(table)
