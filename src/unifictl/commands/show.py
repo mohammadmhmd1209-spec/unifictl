@@ -71,12 +71,12 @@ def _render(description: PortDescription) -> None:
         )
     else:
         headline = f"port {description.port_idx}: not aggregated"
-    _console.print(headline)
+    _console.print(headline, markup=False)
 
     if description.override:
         fields = ", ".join(
             f"{key}={value!r}" for key, value in description.override.items() if key != "port_idx"
         )
-        _console.print(f"  overrides: {fields}")
+        _console.print(f"  overrides: {fields}", markup=False)
     else:
         _console.print("  overrides: (none; controller defaults)")
